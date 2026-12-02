@@ -179,7 +179,7 @@ Please don't report vulnerabilities in public issues. Use GitHub's private vulne
 
 ## License
 
-The registry is free software under the MIT License. If you run a changed version for other people, offer them its source; set `SOURCE_URL` and the footer links to it.
+The registry is free software under the MIT License. If you run a changed version for other people, please offer them its source: set `SOURCE_URL` and the footer links to it.
 
 ---
 
