@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * The one script the pages load (built into src/generated/app.txt, served as /assets/app.js).
  * It reads a dropped file in the browser, works out its SHA-256 and looks that up. The file never leaves the device.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** What the tests put in place of Cloudflare and stem: D1 on node:sqlite, and a gateway that answers as told. */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

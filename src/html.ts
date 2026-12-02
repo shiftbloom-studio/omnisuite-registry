@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { bloomSvg } from "./bloom";
 import { brandFrom, type Brand } from "./brand";
 import type { PublicReceipt } from "./receipts";
@@ -90,13 +90,13 @@ function operatorMark() {
 export const topbar = (right = "") =>
   `<header class="top"><a class="brand" href="/" aria-label="${esc(UI.brand.site)}, check a file">${bloomSvg({ size: 30, id: "tb" })}<span class="word">${esc(UI.brand.site)}<i>.</i></span></a>${right}</header>`;
 
-/** AGPL section 13: people using the registry over the network are offered its source. */
+/** Says what the registry is and links to the source of this instance. */
 export const footer = (lang: "en" | "de" = "en") => {
   const de = lang === "de";
   const legal = UI.legal ? (de ? ` · <a href="/datenschutz">Datenschutz</a> · <a href="/impressum">Impressum</a>` : ` · <a href="/privacy">Privacy</a> · <a href="/imprint">Imprint</a>`) : "";
   const o = UI.brand.operator;
   const site = esc(UI.brand.site);
-  return `<footer class="foot"><p>${de ? `${site} gehört zu OmniSuite und ist Open Source unter AGPL-3.0-or-later.` : `${site} is part of OmniSuite, open source under AGPL-3.0-or-later.`} <a href="${esc(UI.brand.sourceUrl)}">${de ? "Zum Code" : "Read the code"}</a>${legal}</p>${o ? `<p>${operatorMark()}${o.place ? ` · ${esc(o.place)}` : ""}</p>` : ""}</footer>`;
+  return `<footer class="foot"><p>${de ? `${site} gehört zu OmniSuite und ist Open Source unter MIT.` : `${site} is part of OmniSuite, open source under MIT.`} <a href="${esc(UI.brand.sourceUrl)}">${de ? "Zum Code" : "Read the code"}</a>${legal}</p>${o ? `<p>${operatorMark()}${o.place ? ` · ${esc(o.place)}` : ""}</p>` : ""}</footer>`;
 };
 
 const page = (title: string, body: string, o: Parameters<typeof head>[1] = {}) =>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * The receipt registry: a public list of receipts for speech made with OmniSuite, on one Cloudflare Worker.
  *

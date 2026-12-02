@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** The registry's side of a stem mandate: what it asks stem, and how it reads the header an install sends. */
 import type { MandateStatus } from "./receipts";
 

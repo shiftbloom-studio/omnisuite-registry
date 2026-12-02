@@ -18,9 +18,9 @@
   "vars": {
     // Optional: the name in the page header (default "receipts").
     // "SITE_NAME": "receipts",
-    // Optional: who runs this instance (footer) and where your source is (AGPL section 13).
+    // Optional: who runs this instance (footer) and where your source is, if you changed the code.
     // "OPERATOR_NAME": "Jane Doe", "OPERATOR_URL": "https://example.com", "OPERATOR_PLACE": "Berlin",
-    // "SOURCE_URL": "https://github.com/you/omnisuite",
+    // "SOURCE_URL": "https://github.com/you/omnisuite-registry",
     // Optional: operator details for /imprint, /impressum, /privacy and /datenschutz (hidden when unset).
     // "LEGAL": "{\"name\":\"Jane Doe\",\"street\":\"Example St 1\",\"city\":\"12345 Town\",\"country\":{\"en\":\"Germany\",\"de\":\"Deutschland\"},\"email\":\"jane@example.com\",\"authority\":\"Your data protection authority, address\"}"
   },

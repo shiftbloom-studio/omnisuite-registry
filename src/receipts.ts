@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * What a listing is: the shape an OmniSuite install sends, the row kept for it, and what the public gets to see.
  * A listing holds fingerprints and marks. No audio, no text, and nothing about the person who signed the mandate.

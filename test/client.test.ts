@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { c2paChunk, manifestHints, sha256Hex, verdict } from "../src/client";
 import type { PublicReceipt } from "../src/receipts";

@@ -1,7 +1,9 @@
-# The receipt registry
+# OmniSuite receipt registry
 
-A public list of receipts for speech made with OmniSuite, and a page where anyone
-can check a file against it. It runs as one Cloudflare Worker with a D1 database.
+A public list of receipts for speech made with
+[OmniSuite](https://github.com/shiftbloom-studio/omnisuite), and a page where
+anyone can check a file against it. It runs as one Cloudflare Worker with a D1
+database.
 
 OmniSuite works without it. The registry is for people who want to be able to
 say, to someone who has never seen their machine: this recording came out of my
@@ -111,7 +113,6 @@ You need a Cloudflare account and a stem on the same account with mandates
 switched on.
 
 ```sh
-cd registry
 npm install
 npx wrangler d1 create omnisuite-registry   # put the id it prints into wrangler.jsonc
 npm run db:migrate
@@ -139,15 +140,14 @@ Then tell the other two sides about it:
   OMNISUITE_REGISTRY_URL=https://receipts.example.com
   ```
 
-With Workers Builds, use `registry` as the root directory,
-`npm run build:client` as the build command and `npx wrangler deploy` as the
-deploy command.
+With Workers Builds, use `npm run build:client` as the build command and
+`npx wrangler deploy` as the deploy command.
 
 | Variable | What it does |
 | --- | --- |
 | `SITE_NAME` | The name in the header. Default `receipts`. |
 | `OPERATOR_NAME`, `OPERATOR_URL`, `OPERATOR_PLACE` | Who runs this instance, shown in the footer. |
-| `SOURCE_URL` | Where your source is, if you changed the code (AGPL section 13). |
+| `SOURCE_URL` | Where your source is, if you changed the code. The footer links to it. |
 | `LEGAL` | Operator details as JSON. Switches on `/imprint`, `/impressum`, `/privacy` and `/datenschutz`. |
 | `MAX_LISTINGS_PER_DAY` | Listings one mandate may add per day. Default 2000, 0 for no ceiling. |
 
@@ -168,3 +168,19 @@ npm run check   # types, tests and a dry-run build
 `src/index.ts` holds the routes, `src/receipts.ts` the shape of a listing,
 `src/client.ts` the script behind the check page. The tests put node:sqlite in
 place of D1 and a stand-in in place of stem.
+
+## Contributing
+
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Please don't report vulnerabilities in public issues. Use GitHub's private vulnerability reporting on this repository or email [safety@shiftbloom.studio](mailto:safety@shiftbloom.studio). [SECURITY.md](SECURITY.md) has the details.
+
+## License
+
+The registry is free software under the MIT License. If you run a changed version for other people, offer them its source; set `SOURCE_URL` and the footer links to it.
+
+---
+
+The registry belongs to [OmniSuite](https://github.com/shiftbloom-studio/omnisuite), which is part of [shiftbloom studio](https://shiftbloom.studio), an open studio from Hamburg. All of our apps are open source at [github.com/shiftbloom-studio](https://github.com/shiftbloom-studio).

@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * Who runs this instance, what it is called and where its source lives. Everything here comes from
  * Worker vars, so a self-hosted copy never shows someone else's name.
  *
  * - SITE_NAME: the name in the header (default "receipts").
- * - SOURCE_URL: the code users are offered under AGPL section 13. Point it at your fork.
+ * - SOURCE_URL: where the source link in the footer goes. Point it at your fork.
  * - OPERATOR_NAME, OPERATOR_URL, OPERATOR_PLACE: shown in the footer.
  * - BRAND=shiftbloom: the upstream preset (shiftbloom studio wordmark).
  */
@@ -18,7 +18,7 @@ export type Brand = {
   description: string;
 };
 
-export const UPSTREAM_SOURCE = "https://github.com/shiftbloom-studio/omnisuite";
+export const UPSTREAM_SOURCE = "https://github.com/shiftbloom-studio/omnisuite-registry";
 
 export type BrandEnv = { BRAND?: string; SITE_NAME?: string; SOURCE_URL?: string; OPERATOR_NAME?: string; OPERATOR_URL?: string; OPERATOR_PLACE?: string };
 
