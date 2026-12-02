@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseAuthorization } from "../src/mandates";
 import { AUDIO, ID, limiter, listing, MANDATE, ORIGIN, stand, VOICE } from "./stand";
 
 const OTHER_ID = "11111111-2222-4333-8444-555555555555";
 const LEGAL = JSON.stringify({ name: "Jane Doe", street: "Example St 1", city: "12345 Town", country: { en: "Germany", de: "Deutschland" }, email: "jane@example.com", authority: "The authority" });
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe("listing a receipt", () => {
   it("asks stem about exactly this request and keeps the receipt", async () => {
@@ -201,6 +205,8 @@ describe("the pages", () => {
   });
 
   it("show a receipt with its mandate and keep it out of search engines", async () => {
+    // The registry stamps a listing with its own clock, so the day on the page is set here.
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-27T22:48:03Z") });
     const { put, call } = stand();
     await put();
     const res = await call("GET", `/r/${ID}`);
