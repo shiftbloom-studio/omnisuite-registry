@@ -158,7 +158,7 @@ async function readReceipt(env: Env, id: string): Promise<PublicReceipt | null> 
 const readLimited = async (req: Request, env: Env) => !!env.READ_RL && !(await env.READ_RL.limit({ key: ip(req) })).success;
 
 const robotsTxt = (origin: string) =>
-  ["# Search engines may read the start page and the legal pages. Receipts are looked up, not indexed.", "User-agent: *", "Content-Signal: search=yes, ai-input=yes, ai-train=no", "Allow: /$", "Allow: /sitemap.xml", "Allow: /privacy", "Allow: /imprint", "Allow: /datenschutz", "Allow: /impressum", "Disallow: /", "", `Sitemap: ${origin}/sitemap.xml`, ""].join("\n");
+  ["# Search engines may read the start page and the legal pages. Receipts are looked up, not indexed.", "User-agent: *", "Content-Signal: search=yes, ai-input=yes, ai-train=yes", "Allow: /$", "Allow: /sitemap.xml", "Allow: /privacy", "Allow: /imprint", "Allow: /datenschutz", "Allow: /impressum", "Disallow: /", "", `Sitemap: ${origin}/sitemap.xml`, ""].join("\n");
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
