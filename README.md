@@ -161,9 +161,15 @@ npx wrangler d1 execute omnisuite-registry --remote --command "DELETE FROM recei
 
 ```sh
 npx wrangler d1 migrations apply omnisuite-registry --local   # once, for the local database
+cp .dev.vars.example .dev.vars                                # optional: shows the legal pages locally
 npm run dev     # lookups and pages work; listing answers 503 without a stem to ask
+npm test        # bundles the client, then vitest
 npm run check   # types, tests and a dry-run build
 ```
+
+`npm run build:client` bundles `src/client.ts` into `src/generated/app.txt`
+(git-ignored); `dev`, `deploy`, `typecheck` and `test` run it first. Node 26 is
+required (`.node-version`).
 
 `src/index.ts` holds the routes, `src/receipts.ts` the shape of a listing,
 `src/client.ts` the script behind the check page. The tests put node:sqlite in
