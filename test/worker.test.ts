@@ -226,8 +226,8 @@ describe("the pages", () => {
     const { put, call } = stand();
     await put();
     expect(await (await call("GET", "/")).text()).toContain("Anyone with a mandate can list any file, so check with <code>omnisuite verify</code> who signed it.");
-    expect(await (await call("GET", `/r/${ID}`)).text()).toContain("To see who made the file, check its signature with <code>omnisuite verify</code>.");
-    expect(await (await call("GET", "/assets/app.js")).text()).toContain("To see who made the file, check its signature with omnisuite verify.");
+    expect(await (await call("GET", `/r/${ID}`)).text()).toContain("To see which install signed the file, check it with <code>omnisuite verify</code>.");
+    expect(await (await call("GET", "/assets/app.js")).text()).toContain("To see which install signed the file, check it with omnisuite verify.");
   });
 
   it("escape whatever a row holds", async () => {

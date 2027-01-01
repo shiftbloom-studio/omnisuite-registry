@@ -180,7 +180,7 @@ export function receiptPage(r: PublicReceipt) {
 <p class="id">${esc(r.id)}</p>
 <div class="state${r.mandate.status === "active" ? "" : " off"}"><div><span class="label">${STATE_LABEL[r.mandate.status]}</span><p>${esc(r.mandate.summary)}</p></div></div>
 <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-<p class="note">The registry set "Listed" and checked the mandate behind the listing. The other details are as the install reported them. To see who made the file, check its signature with <code>omnisuite verify</code>. A listing leaves open whose voice is in the recording. <a href="/api/receipts/${esc(r.id)}">This receipt as JSON</a></p>
+<p class="note">The registry set "Listed" and checked the mandate behind the listing. The other details are as the install reported them. To see which install signed the file, check it with <code>omnisuite verify</code>. A listing leaves open whose voice is in the recording. <a href="/api/receipts/${esc(r.id)}">This receipt as JSON</a></p>
 <h2>Have the file?</h2>
 ${dropZone({ big: "Drop it here to compare it with this receipt", receipt: r.id })}
 </main>`;
