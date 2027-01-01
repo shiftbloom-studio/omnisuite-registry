@@ -225,9 +225,9 @@ describe("the pages", () => {
   it("say that a listing is no proof of who made a file", async () => {
     const { put, call } = stand();
     await put();
-    expect(await (await call("GET", "/")).text()).toContain("a listing is no proof that OmniSuite made it");
-    expect(await (await call("GET", `/r/${ID}`)).text()).toContain("or who made the file");
-    expect(await (await call("GET", "/assets/app.js")).text()).toContain("It doesn't show who made the file.");
+    expect(await (await call("GET", "/")).text()).toContain("Anyone with a mandate can list any file, so check with <code>omnisuite verify</code> who signed it.");
+    expect(await (await call("GET", `/r/${ID}`)).text()).toContain("To see who made the file, check its signature with <code>omnisuite verify</code>.");
+    expect(await (await call("GET", "/assets/app.js")).text()).toContain("To see who made the file, check its signature with omnisuite verify.");
   });
 
   it("escape whatever a row holds", async () => {
