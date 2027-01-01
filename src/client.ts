@@ -153,7 +153,7 @@ function describe(result: HTMLElement, file: { sha256: string } & Hints, v: Verd
         ...other,
         `It names receipt ${v.receipt.id}, and its fingerprint is the one listed on ${dayOf(v.receipt.listed_at)}.`,
         v.receipt.mandate.summary,
-        "A listing shows that someone holding a mandate put this exact file on the list. To see who made the file, check its signature with omnisuite verify.",
+        "A listing shows that someone holding a mandate put this exact file on the list. To see which install signed the file, check it with omnisuite verify.",
       ],
       links: links(v.receipt.id),
       fingerprint: file.sha256,

@@ -73,7 +73,7 @@ The check page gives one of four answers:
   at the stem this registry is bound to, listed this fingerprint at this time.
   `listed_at` is set by the registry. Everything else is what they reported, and
   the registry does not check it.
-- To see who made a file, check its signature with `omnisuite verify`. Anyone
+- To see which install signed a file, check it with `omnisuite verify`. Anyone
   who holds a mandate can list any file, also a recording of a real person with
   a manifest written into it that names the receipt, and the check page says
   "listed" for that file too.
