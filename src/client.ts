@@ -153,7 +153,7 @@ function describe(result: HTMLElement, file: { sha256: string } & Hints, v: Verd
         ...other,
         `It names receipt ${v.receipt.id}, and its fingerprint is the one listed on ${dayOf(v.receipt.listed_at)}.`,
         v.receipt.mandate.summary,
-        "A listing shows that someone holding a mandate put this exact file on the list. It doesn't show who made the file. For that, check its signature with omnisuite verify.",
+        "A listing shows that someone holding a mandate put this exact file on the list. To see who made the file, check its signature with omnisuite verify.",
       ],
       links: links(v.receipt.id),
       fingerprint: file.sha256,
@@ -174,7 +174,7 @@ function describe(result: HTMLElement, file: { sha256: string } & Hints, v: Verd
       links: v.ids.filter((id) => id !== onPage).slice(0, 3).map((id) => open(id, `Receipt ${id.slice(0, 8)}`)),
       fingerprint: file.sha256,
     });
-  const text = [...other, "That alone says little. Most recordings were never listed, and a listed file that was converted, trimmed or saved again has a new fingerprint."];
+  const text = [...other, "Most recordings were never listed. A receipt belongs to one exact file, so converting, trimming or saving it again gives it a new fingerprint."];
   if (file.receiptId) text.push(`The file names receipt ${file.receiptId}, which is not on this list.`);
   if (file.registry && file.registry !== location.origin) text.push(`It names another registry, ${file.registry}. Its receipt may be listed there.`);
   show(result, { label: "not listed", title: "This file has no receipt here.", text, fingerprint: file.sha256 });

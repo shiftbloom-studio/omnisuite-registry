@@ -67,23 +67,22 @@ The check page gives one of four answers:
 | Claimed | The fingerprint is listed, but under a receipt the file does not name. |
 | Not listed | Nothing matches. |
 
-## What a listing shows, and what it doesn't
+## What a listing shows
 
 - It shows that someone holding a mandate, which a person signed with a passkey
   at the stem this registry is bound to, listed this fingerprint at this time.
   `listed_at` is set by the registry. Everything else is what they reported, and
   the registry does not check it.
-- It does not show that OmniSuite made the file. Anyone who holds a mandate can
-  list any file, also a recording of a real person with a manifest written into
-  it that names the receipt. The check page says "listed" for that file too.
-  `omnisuite verify` checks the signature in a file.
-- It does not show whose voice is in the recording. A mandate is signed for the
-  hash of a reference clip, not for a person's identity.
-- A file without a receipt is not suspicious for that reason alone. Most
-  recordings were never listed, and converting or trimming a listed file gives
-  it a new fingerprint.
-- The check page reads the receipt id from the file without checking the
-  manifest's signature. `omnisuite verify` checks signatures.
+- To see who made a file, check its signature with `omnisuite verify`. Anyone
+  who holds a mandate can list any file, also a recording of a real person with
+  a manifest written into it that names the receipt, and the check page says
+  "listed" for that file too.
+- A mandate is signed for the hash of a reference clip. A person's identity and
+  whose voice is in the recording stay outside it.
+- A file without a receipt is normal. Most recordings were never listed, and
+  converting or trimming a listed file gives it a new fingerprint.
+- The check page reads the receipt id from the file. `omnisuite verify` checks
+  the manifest's signature.
 - The first listing of a receipt id keeps it. OmniSuite lists a file right after
   writing it. If the registry can't be reached at that moment and the file gets
   out before the retry, someone with a mandate of their own could list its id
